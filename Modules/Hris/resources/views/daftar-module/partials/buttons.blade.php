@@ -1,7 +1,7 @@
                 <div class="flex-shrink-0">
                     <div class="d-flex gap-2 flex-wrap">
                         <button class="btn btn-primary add-btn" onclick="addMode()">
-                            <i class="ri-add-line align-bottom me-1"></i> Tambah Module
+                            <i class="ri-add-line align-bottom me-1"></i> Tambah
                         </button>
                         <div class="dropdown">
                             <button class="btn btn-soft-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">

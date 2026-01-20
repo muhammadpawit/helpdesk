@@ -5,6 +5,7 @@ namespace Modules\Hris\Http\Controllers;
 use App\Exports\ModulExport;
 use App\Helpers\DataTableHelper;
 use App\Http\Controllers\Controller;
+use App\Models\ModulAplikasiModel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -14,10 +15,14 @@ use Yajra\DataTables\DataTables;
 class DaftarModulController extends Controller
 {
     protected $modulRepo;
+    protected $model;
+    protected $viewPath;
 
     public function __construct(ModulRepositoryInterface $modulRepo)
     {
         $this->modulRepo = $modulRepo;
+        $this->model     = ModulAplikasiModel::class;
+        $this->viewPath  = 'hris::daftar-module.page';
     }
 
     public function index(Request $request)
@@ -30,7 +35,7 @@ class DaftarModulController extends Controller
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->filter(function ($query) use ($request) {
-                    DataTableHelper::applySmartFilters($query, $request, 'modul_aplikasi');
+                    DataTableHelper::applySmartFilters($query, $request, $this->model);
                 }, true) 
                 ->editColumn('status', function($row) {
                     // Menggunakan Helper Status Badge
@@ -44,7 +49,7 @@ class DaftarModulController extends Controller
                 ->make(true);
         }
         
-        return view('hris::daftar-module.page.index', $data);
+        return view("{$this->viewPath}.index",$data);
     }
 
     public function create()
@@ -168,14 +173,14 @@ public function exportPdf(Request $request)
     $query = $this->modulRepo->getQuery();
 
     // 2. Terapkan Smart Filter (Sama dengan Index & Excel)
-    DataTableHelper::applySmartFilters($query, $request, 'modul_aplikasi');
+    DataTableHelper::applySmartFilters($query, $request, $this->model);
 
     // 3. Tambahkan filter search box jika ada
     if ($request->filled('search')) {
         $search = $request->get('search');
         $query->where(function($q) use ($search) {
-            $q->where('modul_aplikasi.title', 'like', "%{$search}%")
-              ->orWhere('modul_aplikasi.url', 'like', "%{$search}%");
+            $q->where($this->model .'.title', 'like', "%{$search}%")
+              ->orWhere($this->model .'.url', 'like', "%{$search}%");
         });
     }
 
@@ -183,7 +188,7 @@ public function exportPdf(Request $request)
     $items = $query->get();
 
     // 5. Generate PDF
-    $pdf = Pdf::loadView('hris::daftar-module.page.pdf', compact('items'));
+    $pdf = Pdf::loadView("{$this->viewPath}".'.pdf', compact('items'));
     $pdf->setPaper('a4', 'landscape');
     
     return $pdf->download('daftar-module-' . date('Ymd') . '.pdf');
