@@ -65,7 +65,12 @@ $(function () {
     $('#title').on('input', function() {
         if (!$('#module_id').val()) { 
             let slug = $(this).val().toLowerCase().replace(/[^\w ]+/g, '').replace(/ +/g, '-');
-            $('#url').val('/' + slug);
+            let modul = $('#modul_id option:selected').text().toLowerCase().replace(/[^\w ]+/g, '').replace(/ +/g, '-');
+            $('#url').val('/' + modul + '/' + slug);
+            
+        } else {
+            let slug = $(this).val().toLowerCase().replace(/[^\w ]+/g, '').replace(/ +/g, '-');
+            $('#url').val('/'+ slug);
         }
     });
 

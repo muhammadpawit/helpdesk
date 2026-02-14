@@ -102,26 +102,26 @@
                 <div class="collapse menu-dropdown {{ request()->is('hris/modul*') ? 'show' : '' }}" id="sidebarManajemenAplikasi">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
-                            <a href="{{ route('hris.daftar-module.index') }}" 
-                               class="nav-link {{ request()->routeIs('hris.daftar-module.*') ? 'active' : '' }}">
+                            <a href="{{ route('setting.daftar-module.index') }}" 
+                               class="nav-link {{ request()->routeIs('setting.daftar-module.*') ? 'active' : '' }}">
                                 Daftar Module
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('hris.daftar-role.index') }}" 
-                               class="nav-link {{ request()->routeIs('hris.daftar-role.*') ? 'active' : '' }}">
+                            <a href="{{ route('setting.daftar-role.index') }}" 
+                               class="nav-link {{ request()->routeIs('setting.daftar-role.*') ? 'active' : '' }}">
                                 Daftar Role
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('hris.daftar-permission.index') }}" 
-                               class="nav-link {{ request()->routeIs('hris.daftar-permission.*') ? 'active' : '' }}">
+                            <a href="{{ route('setting.daftar-permission.index') }}" 
+                               class="nav-link {{ request()->routeIs('setting.daftar-permission.*') ? 'active' : '' }}">
                                 Daftar Permission
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('hris.daftar-user.index') }}" 
-                               class="nav-link {{ request()->routeIs('hris.daftar-user.*') ? 'active' : '' }}">
+                            <a href="{{ route('setting.daftar-user.index') }}" 
+                               class="nav-link {{ request()->routeIs('setting.daftar-user.*') ? 'active' : '' }}">
                                 Daftar User
                             </a>
                         </li>

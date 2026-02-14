@@ -11,6 +11,19 @@
                 
                 <div class="modal-body">
                     <div class="row">
+                         <div class="col-lg-12">
+                            <div class="mb-3">
+                                <label class="form-label">Parent</label>
+                                <select class="form-control" name="parent_id" id="parent_id">
+                                    <option value="">-- Pilih Parent --</option>
+                                    @foreach($parents as $parent)
+                                        <option value="{{ $parent->id }}">{{ $parent->title }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">Tentukan parent menu dari menu ini.</small>
+                            </div>
+                        </div>
+
                         {{-- Field Nama Menu --}}
                         <div class="col-lg-12">
                             <div class="mb-3">
@@ -45,6 +58,19 @@
                                     @endforeach
                                 </select>
                                 <small class="text-muted">Tentukan role mana saja yang dapat melihat menu ini di sidebar.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="mb-3">
+                                <label class="form-label">Modul</label>
+                                <select class="form-control" name="modul_id" id="modul_id">
+                                    <option value="">-- Pilih Modul --</option>
+                                    @foreach($moduls as $modul)
+                                        <option value="{{ $modul->id }}" @if(session('active_modul_id') == $modul->id) selected @endif>{{ $modul->title }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">Tentukan modul yang akan dimiliki menu ini.</small>
                             </div>
                         </div>
                     </div>

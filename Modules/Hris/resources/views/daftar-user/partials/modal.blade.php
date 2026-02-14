@@ -14,7 +14,7 @@
                         <div class="col-lg-12">
                             <div class="mb-3">
                                 <label class="form-label">Nama Pegawai</label>
-                                <input type="text" name="name" id="name" class="form-control" placeholder="Masukkan nama lengkap pegawai" required>
+                                <input type="text" name="name" id="name" class="form-control" placeholder="Masukkan nama lengkap pegawai" disabled readonly>
                             </div>
                         </div>
 

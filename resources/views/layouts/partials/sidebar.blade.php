@@ -1,6 +1,7 @@
 <div id="scrollbar">
     <div class="container-fluid">
         <ul class="navbar-nav" id="navbar-nav">
+            <li class="menu-title"><span data-key="t-menu">Menu</span></li>
             @foreach($menus as $menu)
                 @if($menu->is_title)
                     <li class="menu-title"><span data-key="{{ $menu->key }}">{{ $menu->title }}</span></li>

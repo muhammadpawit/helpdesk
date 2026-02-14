@@ -41,7 +41,7 @@ class MenuAksesController extends Controller
                     foreach ($row->roles as $role) {
                         $badges .= '<span class="badge badge-soft-info me-1">' . $role->name . '</span>';
                     }
-                    return $badges ?: '<span class="text-muted">Tidak ada akses</span>';
+                    return $badges ?: '<span class="text-muted">Tidak ada akses role</span>';
                 })
                 ->addColumn('action', function($row) {
                     // Gunakan Helper Anda untuk merender tombol
@@ -53,6 +53,8 @@ class MenuAksesController extends Controller
         
         $data['title'] = 'Manajemen Akses Menu';
         $data['roles'] = \App\Models\Role::all(); // Pastikan data roles dikirim untuk modal
+        $data['moduls'] = \App\Models\ModulAplikasiModel::all(); // Data modul untuk dropdown di modal
+        $data['parents'] = $this->modulRepo->getQuery()->whereNull('parent_id')->get(); // Untuk dropdown parent menu di modal
         return view("hris::daftar-menu.page.index", $data);
     }
 
@@ -90,7 +92,7 @@ class MenuAksesController extends Controller
     {
         try {
             // Eager load relasi roles agar Select2 di modal otomatis terisi
-            $item = $this->modulRepo->getQuery()->with('roles')->findOrFail($id);
+            $item = $this->modulRepo->getQuery()->with(['modul', 'roles'])->findOrFail($id);
 
             return response()->json([
                 'success' => true,
@@ -101,19 +103,54 @@ class MenuAksesController extends Controller
         }
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $id) {
+        
+        $menu = NewhrisMenu::findOrFail($id);
+        $this->modulRepo->update($id, $request->all()); // Update data menu
+        // Sinkronkan role yang dipilih
+        $menu->roles()->sync($request->roles); 
+        
+        // PENTING: Hapus cache role yang bersangkutan agar sidebar terupdate
+        foreach($request->roles as $roleId) {
+            Cache::forget('sidebar_menus_role_' . $roleId);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'url'   => 'required|string|unique:modul_aplikasi,url',
+            'modul_id' => 'required',
+        ]);
+
+        try {
+            $this->modulRepo->store($validated);
+            return response()->json([
+                'success' => true,
+                'message' => 'Data menu berhasil ditambahkan!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function destroy($id)
     {
         try {
-            $menu = $this->modulRepo->update($id, $request->all());
-
-            // Update relasi di tabel pivot newhris_menu_role
-            $menu->roles()->sync($request->roles ?? []);
-
-            Cache::flush(); // Bersihkan cache agar perubahan langsung muncul di sidebar
-
-            return response()->json(['success' => true, 'message' => 'Konfigurasi menu berhasil diperbarui']);
+            $this->modulRepo->delete($id);
+            return response()->json([
+                'success' => true,
+                'message' => 'Data menu berhasil dihapus!'
+            ]);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

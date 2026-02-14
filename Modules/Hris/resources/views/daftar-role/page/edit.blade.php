@@ -10,7 +10,7 @@
                 <div class="card-body">
                     
 
-                    <form method="POST" action="{{ route('hris.daftar-module.update', $module->id) }}">
+                    <form method="POST" action="{{ route('setting.daftar-module.update', $module->id) }}">
                         @csrf
                         @method('PUT')
                         <div class="mb-3">

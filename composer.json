@@ -36,7 +36,8 @@
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
             "Modules\\": "Modules/",
-            "Modules\\Hris\\": "Modules/Hris/app/"
+            "Modules\\Hris\\": "Modules/Hris/app/",
+            "Modules\\Helpdesk\\": "Modules/Helpdesk/app/"
         }
     },
     "autoload-dev": {

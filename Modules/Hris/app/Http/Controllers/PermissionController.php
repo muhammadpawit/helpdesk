@@ -43,7 +43,7 @@ class PermissionController extends Controller
                 })
                 ->addColumn('action', function($row){
                     // Menggunakan Helper Action Buttons
-                    return DataTableHelper::gridButtons($row->id, $row->title, 'hris.daftar-permission');
+                    return DataTableHelper::gridButtons($row->id, $row->title, 'setting.daftar-permission');
                 })
                 ->rawColumns(['action', 'status'])
                 ->make(true);
@@ -69,7 +69,7 @@ class PermissionController extends Controller
             $baseName = $request->name;
 
             foreach ($actions as $action) {
-                // Menggabungkan hris.daftar-role dengan suffix (misal: .access)
+                // Menggabungkan setting.daftar-role dengan suffix (misal: .access)
                 $permissionName = "{$baseName}.{$action}";
 
                 // Gunakan Repository untuk menyimpan tiap permission

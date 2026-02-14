@@ -26,6 +26,7 @@ class MenuRepository implements MenuRepositoryInterface
             'target_id', 
             'order', 
             'is_title', 
+            'modul_id', // Pastikan kolom modul_id diambil untuk relasi dengan modul
             'created_at'
         ]);
     }

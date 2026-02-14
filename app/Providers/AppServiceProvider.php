@@ -15,6 +15,8 @@ use Modules\Hris\Repositories\User\UserRepository;
 use Modules\Hris\Repositories\User\UserRepositoryInterface;
 use App\Models\NewhrisMenu;
 use App\Observers\NewhrisMenuObserver;
+use Modules\Helpdesk\Repositories\Pelaporan\PelaporanRepositoryInterface;
+use Modules\Helpdesk\Repositories\Pelaporan\PelaporanRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,5 +36,7 @@ class AppServiceProvider extends ServiceProvider
             \Modules\Hris\Repositories\Menu\MenuRepositoryInterface::class,
             \Modules\Hris\Repositories\Menu\MenuRepository::class
         );
+
+        $this->app->bind(PelaporanRepositoryInterface::class, PelaporanRepository::class);
     }
 }

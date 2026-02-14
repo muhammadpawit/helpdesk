@@ -19,7 +19,7 @@ $(function () {
     var moduleTable = $('#module-table').DataTable({
         processing: false,
         serverSide: true,
-        ajax: "{{ route('hris.daftar-user.index') }}",
+        ajax: "{{ route('setting.daftar-user.index') }}",
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'name', name: 'name' },
@@ -38,7 +38,7 @@ $(function () {
     $('#form-module').on('submit', function(e) {
         e.preventDefault();
         let id = $('#module_id').val();
-        let url = id ? "{{ route('hris.daftar-user.update', ':id') }}".replace(':id', id) : "{{ route('hris.daftar-user.store') }}";
+        let url = id ? "{{ route('setting.daftar-user.update', ':id') }}".replace(':id', id) : "{{ route('setting.daftar-user.store') }}";
         
         // Gunakan FormData untuk handle method PUT di Laravel via AJAX
         let formData = $(this).serialize();
@@ -80,7 +80,7 @@ $(function () {
     $('#btn-export-excel, #btn-export-pdf').on('click', function () {
         Loader.show();
         let isExcel = $(this).attr('id') === 'btn-export-excel';
-        let baseUrl = isExcel ? "{{ route('hris.daftar-permission.excel') }}" : "{{ route('hris.daftar-permission.pdf') }}";
+        let baseUrl = isExcel ? "{{ route('setting.daftar-permission.excel') }}" : "{{ route('setting.daftar-permission.pdf') }}";
         window.location.href = baseUrl + "?search=" + encodeURIComponent(moduleTable.search());
         setTimeout(() => Loader.hide(), 3000);
     });
@@ -90,7 +90,7 @@ $(function () {
 function showDetail(id) {
     $('#global-loader').css('display', 'flex');
 
-    $.get("{{ route('hris.daftar-user.show', ':id') }}".replace(':id', id), function(response) {
+    $.get("{{ route('setting.daftar-user.show', ':id') }}".replace(':id', id), function(response) {
         $('#global-loader').fadeOut('fast');
         if(response.success) {
             let data = response.data;
@@ -126,7 +126,7 @@ function editData(id) {
     // Menggunakan Loader kustom yang sudah kita buat sebelumnya
     Loader.show(); 
 
-    $.get("{{ route('hris.daftar-user.show', ':id') }}".replace(':id', id), function(response) {
+    $.get("{{ route('setting.daftar-user.show', ':id') }}".replace(':id', id), function(response) {
         Loader.hide();
         
         if(response.success) {
@@ -173,7 +173,7 @@ function confirmDelete(id, title) {
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
-                url: "{{ route('hris.daftar-user.destroy', ':id') }}".replace(':id', id),
+                url: "{{ route('setting.daftar-user.destroy', ':id') }}".replace(':id', id),
                 type: "DELETE",
                 data: { 
                     _token: "{{ csrf_token() }}" 

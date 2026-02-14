@@ -43,7 +43,7 @@ class DaftarModulController extends Controller
                 })
                 ->addColumn('action', function($row){
                     // Menggunakan Helper Action Buttons
-                    return DataTableHelper::gridButtons($row->id, $row->title, 'hris.daftar-module');
+                    return DataTableHelper::gridButtons($row->id, $row->title, 'setting.daftar-module');
                 })
                 ->rawColumns(['action', 'status'])
                 ->make(true);

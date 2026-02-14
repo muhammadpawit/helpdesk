@@ -46,7 +46,7 @@ class UserController extends Controller
                 })
                 ->addColumn('action', function($row){
                     // Menggunakan Helper Action Buttons
-                    return DataTableHelper::gridButtons($row->id, $row->title, 'hris.daftar-user');
+                    return DataTableHelper::gridButtons($row->id, $row->title, 'setting.daftar-user');
                 })
                 ->rawColumns(['action', 'status'])
                 ->make(true);
@@ -63,7 +63,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'roles' => 'nullable|array', // Validasi array roles dari Select2
         ]);
 
         try {
@@ -72,7 +72,7 @@ class UserController extends Controller
             $baseName = $request->name;
 
             foreach ($actions as $action) {
-                // Menggabungkan hris.daftar-role dengan suffix (misal: .access)
+                // Menggabungkan setting.daftar-role dengan suffix (misal: .access)
                 $permissionName = "{$baseName}.{$action}";
 
                 // Gunakan Repository untuk menyimpan tiap permission
@@ -111,7 +111,6 @@ class UserController extends Controller
     public function update(Request $request, $id) 
     {
         $validated = $request->validate([
-            'name'  => 'required|string|max:255',
             'roles' => 'nullable|array', // Validasi array roles dari Select2
         ]);
         

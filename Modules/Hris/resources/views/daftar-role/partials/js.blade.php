@@ -10,7 +10,7 @@ $(function () {
     var moduleTable = $('#module-table').DataTable({
         processing: true,
         serverSide: true,
-        ajax: "{{ route('hris.daftar-role.index') }}",
+        ajax: "{{ route('setting.daftar-role.index') }}",
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'title', name: 'title' },
@@ -29,7 +29,7 @@ $(function () {
     $('#form-module').on('submit', function(e) {
         e.preventDefault();
         let id = $('#module_id').val();
-        let url = id ? "{{ route('hris.daftar-role.update', ':id') }}".replace(':id', id) : "{{ route('hris.daftar-role.store') }}";
+        let url = id ? "{{ route('setting.daftar-role.update', ':id') }}".replace(':id', id) : "{{ route('setting.daftar-role.store') }}";
         
         // Gunakan FormData untuk handle method PUT di Laravel via AJAX
         let formData = $(this).serialize();
@@ -71,7 +71,7 @@ $(function () {
     $('#btn-export-excel, #btn-export-pdf').on('click', function () {
         Loader.show();
         let isExcel = $(this).attr('id') === 'btn-export-excel';
-        let baseUrl = isExcel ? "{{ route('hris.daftar-role.excel') }}" : "{{ route('hris.daftar-role.pdf') }}";
+        let baseUrl = isExcel ? "{{ route('setting.daftar-role.excel') }}" : "{{ route('setting.daftar-role.pdf') }}";
         window.location.href = baseUrl + "?search=" + encodeURIComponent(moduleTable.search());
         setTimeout(() => Loader.hide(), 3000);
     });
@@ -81,7 +81,7 @@ $(function () {
 function showDetail(id) {
     $('#global-loader').css('display', 'flex');
 
-    $.get("{{ route('hris.daftar-module.show', ':id') }}".replace(':id', id), function(response) {
+    $.get("{{ route('setting.daftar-module.show', ':id') }}".replace(':id', id), function(response) {
         $('#global-loader').fadeOut('fast');
         if(response.success) {
             let data = response.data;
@@ -101,32 +101,45 @@ function showDetail(id) {
     });
 }
 
+$(document).ready(function() {
+    // Inisialisasi Select2
+    $('#modules_select').select2({
+        placeholder: "Pilih Modul",
+        allowClear: true,
+        dropdownParent: $('#showModal') // Agar select2 tampil benar di dalam modal
+    });
+});
 // Fungsi Switch Mode ke Tambah
 function addMode() {
-    $('#modal-title').text('Tambah Module');
-    $('#btn-save').show(); // Tampilkan tombol simpan
-    $('#form-module input').prop('readonly', false); // Aktifkan input
+    $('#modal-title').text('Tambah Role');
+    $('#btn-save').show();
+    $('#form-module input').prop('readonly', false);
     $('#form-module')[0].reset();
+    $('#modules_select').val(null).trigger('change'); // Reset select2
     $('#module_id').val('');
     $('#showModal').modal('show');
 }
 
 // Fungsi Edit (Dipanggil dari kolom Action DataTable)
 function editData(id) {
-    $('#global-loader').css('display', 'flex');
-
-    $.get("{{ route('hris.daftar-module.show', ':id') }}".replace(':id', id), function(response) {
-        $('#global-loader').fadeOut('fast');
+    Loader.show();
+    $.get("{{ route('setting.daftar-role.show', ':id') }}".replace(':id', id), function(response) {
+        Loader.hide();
         if(response.success) {
             let data = response.data;
-            
-            $('#modal-title').text('Edit Module');
-            $('#btn-save').show(); // Tampilkan tombol simpan
-            $('#form-module input').prop('readonly', false); // Aktifkan input
+            $('#modal-title').text('Edit Role');
+            $('#btn-save').show();
+            $('#form-module input').prop('readonly', false);
             
             $('#module_id').val(data.id);
-            $('#name').val(data.name);
-            $('#guard_name').val(data.guard_name);
+            $('#title').val(data.name);
+            
+            // Logic mengisi Select2 dengan data modul dari relasi
+            if (data.modules) {
+                let moduleIds = data.modules.map(m => m.id);
+                $('#modules_select').val(moduleIds).trigger('change');
+            }
+
             $('#showModal').modal('show');
         }
     });
@@ -146,7 +159,7 @@ function confirmDelete(id, title) {
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
-                url: "{{ route('hris.daftar-role.destroy', ':id') }}".replace(':id', id),
+                url: "{{ route('setting.daftar-role.destroy', ':id') }}".replace(':id', id),
                 type: "DELETE",
                 data: { 
                     _token: "{{ csrf_token() }}" 

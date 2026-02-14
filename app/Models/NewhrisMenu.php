@@ -2,11 +2,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class NewhrisMenu extends Model
 {
+    use SoftDeletes;
     protected $table = 'newhris_menus';
-    protected $fillable = ['parent_id', 'title', 'key', 'icon', 'url', 'slug', 'target_id', 'order', 'is_title'];
+    protected $fillable = ['parent_id', 'title', 'key', 'icon', 'url', 'slug', 'target_id', 'order', 'is_title','modul_id'];
 
     // Relasi untuk mengambil sub-menu (anak)
     public function children()
@@ -22,7 +24,11 @@ class NewhrisMenu extends Model
 
     public function roles()
     {
-        // Pastikan nama tabel pivot sesuai dengan migration Anda (newhris_menu_role)
-        return $this->belongsToMany(\App\Models\Role::class, 'newhris_menu_role', 'menu_id', 'role_id');
+        return $this->belongsToMany(Role::class, 'newhris_menu_role', 'menu_id', 'role_id');
+    }
+
+    public function modul()
+    {
+        return $this->belongsTo(ModulAplikasiModel::class, 'modul_id');
     }
 }

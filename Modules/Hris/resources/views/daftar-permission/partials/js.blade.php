@@ -10,7 +10,7 @@ $(function () {
     var moduleTable = $('#module-table').DataTable({
         processing: false,
         serverSide: true,
-        ajax: "{{ route('hris.daftar-permission.index') }}",
+        ajax: "{{ route('setting.daftar-permission.index') }}",
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'name', name: 'name' },
@@ -29,7 +29,7 @@ $(function () {
     $('#form-module').on('submit', function(e) {
         e.preventDefault();
         let id = $('#module_id').val();
-        let url = id ? "{{ route('hris.daftar-permission.update', ':id') }}".replace(':id', id) : "{{ route('hris.daftar-permission.store') }}";
+        let url = id ? "{{ route('setting.daftar-permission.update', ':id') }}".replace(':id', id) : "{{ route('setting.daftar-permission.store') }}";
         
         // Gunakan FormData untuk handle method PUT di Laravel via AJAX
         let formData = $(this).serialize();
@@ -71,7 +71,7 @@ $(function () {
     $('#btn-export-excel, #btn-export-pdf').on('click', function () {
         Loader.show();
         let isExcel = $(this).attr('id') === 'btn-export-excel';
-        let baseUrl = isExcel ? "{{ route('hris.daftar-permission.excel') }}" : "{{ route('hris.daftar-permission.pdf') }}";
+        let baseUrl = isExcel ? "{{ route('setting.daftar-permission.excel') }}" : "{{ route('setting.daftar-permission.pdf') }}";
         window.location.href = baseUrl + "?search=" + encodeURIComponent(moduleTable.search());
         setTimeout(() => Loader.hide(), 3000);
     });
@@ -81,7 +81,7 @@ $(function () {
 function showDetail(id) {
     $('#global-loader').css('display', 'flex');
 
-    $.get("{{ route('hris.daftar-permission.show', ':id') }}".replace(':id', id), function(response) {
+    $.get("{{ route('setting.daftar-permission.show', ':id') }}".replace(':id', id), function(response) {
         $('#global-loader').fadeOut('fast');
         if(response.success) {
             let data = response.data;
@@ -115,7 +115,7 @@ function addMode() {
 function editData(id) {
     $('#global-loader').css('display', 'flex');
 
-    $.get("{{ route('hris.daftar-permission.show', ':id') }}".replace(':id', id), function(response) {
+    $.get("{{ route('setting.daftar-permission.show', ':id') }}".replace(':id', id), function(response) {
         $('#global-loader').fadeOut('fast');
         if(response.success) {
             let data = response.data;
@@ -146,7 +146,7 @@ function confirmDelete(id, title) {
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
-                url: "{{ route('hris.daftar-role.destroy', ':id') }}".replace(':id', id),
+                url: "{{ route('setting.daftar-role.destroy', ':id') }}".replace(':id', id),
                 type: "DELETE",
                 data: { 
                     _token: "{{ csrf_token() }}" 
